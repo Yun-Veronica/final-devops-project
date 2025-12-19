@@ -1,2 +1,4 @@
-#Devops Project
-This project demonstrates DevOps lifecycle
+# DevOps Final Project
+
+This project is created for the final DevOps exam.
+
