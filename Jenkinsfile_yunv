@@ -1,0 +1,60 @@
+pipeline {
+    agent any
+
+    environment {
+        IMAGE_NAME = "tg/todo-app"
+        IMAGE_TAG = "${BUILD_NUMBER}"
+    }
+
+    stages {
+
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh 'cd app && ./gradlew clean build'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                sh 'cd app && ./gradlew test'
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                sh 'cd docker && docker build -t $IMAGE_NAME:$IMAGE_TAG -f Dockerfile_yunv .'
+            }
+        }
+
+        stage('Docker Push') {
+            steps {
+                echo "Push skipped for exam demo"
+            }
+        }
+
+        stage('Deploy (main only)') {
+            when {
+                branch 'main'
+            }
+            steps {
+                echo "Deploy stage placeholder"
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Pipeline completed successfully'
+        }
+        failure {
+            echo 'Pipeline failed'
+        }
+    }
+}
+
